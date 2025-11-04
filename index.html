@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PixVista Marketing — Smart Marketing for a Digital World</title>
+  <meta name="description" content="PixVista Marketing — Graphic Design & Web Development. Personal brand: Divesh Jaiswar" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#07101a; /* dark */
+      --accent:#0a66c2; /* blue */
+      --muted:#9aa4b2;
+      --card:rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.04);
+      --white:#f8fafc;
+      --radius:14px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Poppins,system-ui,Arial;color:var(--white);background:linear-gradient(180deg,#07101a 0%, #0b1220 100%);}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px}
+
+    /* NAV */
+    header{position:sticky;top:10px;z-index:60;padding:12px 0}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px 18px;border-radius:12px;backdrop-filter: blur(6px);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .brand{display:flex;flex-direction:column}
+    .brand .title{font-family:Montserrat, Poppins;font-weight:700;letter-spacing:0.6px}
+    .brand .tag{font-size:12px;color:var(--muted);margin-top:2px}
+    nav-links{ }
+    .nav .links{display:flex;gap:14px;align-items:center}
+    .nav a{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--white);transition:background .15s}
+    .nav a:hover{background:rgba(255,255,255,0.03)}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#2b9df4);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
+
+    /* HERO */
+    .hero{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:28px;
+      align-items:center;
+    }
+    .hero-left{padding:24px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);box-shadow:0 20px 60px rgba(2,6,23,0.6)}
+    .eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:0.8px}
+    .h1{font-family:Montserrat;font-size:34px;margin:12px 0 12px;line-height:1.05}
+    .lead{color:var(--muted);margin-bottom:18px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .info-mini{display:flex;gap:10px;color:var(--muted);margin-top:14px;font-size:14px}
+
+    .hero-right{height:360px;border-radius:var(--radius);overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;background-image: url('https://images.unsplash.com/photo-1526378727077-5f8a39e6a27b?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=8f7f4d2f6c3c1b0e');background-size:cover;background-position:center;box-shadow:0 20px 60px rgba(2,6,23,0.6)}
+    .hero-right .card{background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.55));margin:22px;border-radius:10px;padding:14px;color:var(--white);max-width:300px}
+    .hero-right .card .k{color:var(--muted);font-size:13px}
+
+    /* SECTIONS */
+    section{padding:60px 0;border-bottom:1px solid rgba(255,255,255,0.02)}
+    .section-title{font-family:Montserrat;font-size:22px;margin-bottom:10px}
+    .sub{color:var(--muted);margin-bottom:18px;max-width:920px}
+
+    /* SERVICES */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .svc{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .svc h3{margin:0 0 8px;font-family:Montserrat}
+    .svc p{color:var(--muted);font-size:14px}
+
+    /* PORTFOLIO */
+    .portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .pf-card{height:180px;border-radius:12px;overflow:hidden;position:relative;background-size:cover;background-position:center;box-shadow:0 14px 40px rgba(2,6,23,0.6)}
+    .pf-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.45));display:flex;align-items:flex-end;padding:14px;color:var(--white);font-weight:600}
+
+    /* ABOUT */
+    .about-grid{display:grid;grid-template-columns:1fr 420px;gap:22px;align-items:center}
+    .about-card{background:var(--card);padding:18px;border-radius:12px}
+
+    /* CONTACT */
+    .contact-wrap{display:grid;grid-template-columns:1fr 420px;gap:18px}
+    .contact-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px}
+    label{display:block;margin-top:10px;font-weight:600;font-size:14px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--white);margin-top:6px}
+    .send{margin-top:12px;background:linear-gradient(90deg,var(--accent),#2b9df4);color:#fff;padding:12px 14px;border-radius:10px;border:0;font-weight:700}
+
+    /* FOOTER */
+    footer{padding:28px 0;color:var(--muted);text-align:center}
+
+    /* HIRE MODAL */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:80}
+    .modal .sheet{background:linear-gradient(180deg,#07101a,#0b1220);padding:18px;border-radius:12px;min-width:320px;box-shadow:0 40px 120px rgba(2,6,23,0.7)}
+    .modal .sheet .row{display:flex;gap:8px;margin-top:12px}
+    .modal .sheet button{flex:1;padding:10px;border-radius:8px;border:0;font-weight:700}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .small{font-size:13px;color:var(--muted)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--white);padding:10px 12px;border-radius:10px;font-weight:700}
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr;}.hero-right{height:260px}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .portfolio{grid-template-columns:repeat(2,1fr)}
+      .about-grid{grid-template-columns:1fr}
+      .contact-wrap{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      .services{grid-template-columns:1fr}
+      .portfolio{grid-template-columns:1fr}
+      .container{padding:18px}
+      .h1{font-size:22px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="nav" role="banner" aria-label="Main navigation">
+      <div class="brand">
+        <div class="title">PixVista Marketing</div>
+        <div class="tag">Smart Marketing for a Digital World</div>
+      </div>
+
+      <div class="links" role="navigation" aria-label="Page sections">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact" class="btn-primary">Contact</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero" aria-labelledby="home-heading">
+      <div class="hero-left">
+        <div class="eyebrow">PIX VISTA • Studio</div>
+        <div class="h1" id="home-heading">We design brands & build websites that sell.</div>
+        <div class="lead">PixVista Marketing — Graphic Design, Web Development and Personal Brand services. Founded by <strong>Divesh Jaiswar</strong>.</div>
+
+        <div class="actions">
+          <button class="btn-primary" id="hireBtn">Hire Me</button>
+          <a class="ghost" href="#portfolio">See Work</a>
+        </div>
+
+        <div class="info-mini">
+          <div class="small">✉️ <a href="mailto:diveshjaiswar0@gmail.com" style="color:inherit">diveshjaiswar0@gmail.com</a></div>
+          <div class="small">📞 <a href="tel:8767086915" style="color:inherit">8767086915</a></div>
+          <div class="small">💬 <a href="https://wa.me/918857902719" target="_blank" rel="noopener" style="color:inherit">WhatsApp</a></div>
+        </div>
+      </div>
+
+      <div class="hero-right" role="img" aria-label="Creative workspace">
+        <div class="card">
+          <div style="font-weight:700">Featured</div>
+          <div class="k muted">Brand Identity • Web • Campaigns</div>
+          <div style="margin-top:12px;color:var(--white)">Fast delivery • Transparent pricing • Maintenance plans</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="section-title" id="about-heading">About Me</div>
+      <div class="sub">I’m <strong>Divesh Jaiswar</strong>. I design meaningful brand identities and build conversion-focused websites. I combine design sensibilities with clean code to help small businesses look premium and sell more online.</div>
+
+      <div class="about-grid" style="margin-top:18px">
+        <div class="about-card">
+          <h3 class="muted">What I do</h3>
+          <p class="small">I handle end-to-end creative projects — from logo & brand systems to websites and social campaigns. I code responsive sites, design marketing creatives, and set up performance-focused funnels.</p>
+
+          <ul style="margin-top:12px;color:var(--muted)">
+            <li>Brand identity & visual systems</li>
+            <li>Landing pages & full websites</li>
+            <li>Social media creatives & ad designs</li>
+            <li>Basic SEO & conversion optimization</li>
+          </ul>
+        </div>
+
+        <aside class="about-card" style="text-align:right">
+          <div style="font-weight:700">Quick facts</div>
+          <div class="small" style="margin-top:8px">Years: Early-stage studio — flexible, personal service</div>
+          <div class="small" style="margin-top:6px">Owner: <strong>Divesh Jaiswar</strong></div>
+          <div class="small" style="margin-top:6px">Email: <a href="mailto:diveshjaiswar0@gmail.com" style="color:inherit">diveshjaiswar0@gmail.com</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" aria-labelledby="services-heading">
+      <div class="section-title" id="services-heading">Services</div>
+      <div class="sub">Focused services you can hire me for — priced clearly and delivered fast.</div>
+
+      <div class="services" role="list">
+        <div class="svc" role="listitem">
+          <h3>Graphic Design</h3>
+          <p>Logos, brand kits, social creatives, product posters and campaign visuals that stop the scroll.</p>
+        </div>
+
+        <div class="svc" role="listitem">
+          <h3>Web Development</h3>
+          <p>Fast, responsive websites and landing pages with clean code, basic SEO and optional CMS integration.</p>
+        </div>
+
+        <div class="svc" role="listitem">
+          <h3>Brand Strategy</h3>
+          <p>Positioning, messaging, and creative direction to make your brand consistent and memorable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" aria-labelledby="portfolio-heading">
+      <div class="section-title" id="portfolio-heading">Selected Work</div>
+      <div class="sub">Recent projects — real outcomes, no fluff.</div>
+
+      <div class="portfolio">
+        <div class="pf-card" style="background-image:url('https://images.unsplash.com/photo-1492724441997-5dc865305da7?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=66f6a5c1f1e2d497')">
+          <div class="pf-overlay">Local Cafe Website — web + social pack</div>
+        </div>
+
+        <div class="pf-card" style="background-image:url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=22b3f1f0a34d8b9c')">
+          <div class="pf-overlay">Startup Landing — conversion design</div>
+        </div>
+
+        <div class="pf-card" style="background-image:url('https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=8899d1f7d1e2b9d0')">
+          <div class="pf-overlay">Product Poster Series — campaign assets</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="section-title" id="contact-heading">Contact</div>
+      <div class="sub">Ready to start your project? Use the form or choose WhatsApp / Email — I reply fast.</div>
+
+      <div class="contact-wrap" style="margin-top:18px">
+        <div class="contact-card contact-card-left contact-card-left--info">
+          <div class="contact-card-inner contact-card-inner--pad">
+            <div style="font-weight:700">Let's talk</div>
+            <div class="muted" style="margin-top:6px">Share your scope, timeline & budget and I’ll send a custom proposal within 24 hours.</div>
+            <div style="margin-top:12px">
+              <div class="small">✉️ <a href="mailto:diveshjaiswar0@gmail.com">diveshjaiswar0@gmail.com</a></div>
+              <div class="small" style="margin-top:6px">📞 <a href="tel:8767086915">8767086915</a></div>
+              <div class="small" style="margin-top:6px">💬 <a href="https://wa.me/918857902719" target="_blank">WhatsApp: 8857902719</a></div>
+            </div>
+            <div style="margin-top:14px">
+              <button class="ghost" id="hireBtn2">Hire Me</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card contact-card-form contact-card-right">
+          <form id="contactForm" aria-label="Contact form">
+            <label for="name">Name</label>
+            <input id="name" type="text" required placeholder="Your name" />
+            <label for="email">Email</label>
+            <input id="email" type="email" required placeholder="you@example.com" />
+            <label for="message">Project details</label>
+            <textarea id="message" rows="6" placeholder="Brief project description, timeline, budget..." required></textarea>
+            <button class="send" type="submit">Send Message</button>
+            <div class="small muted" style="margin-top:8px">Or click Hire Me to message on WhatsApp or open an email compose window.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="small muted">© <span id="yr"></span> PixVista Marketing — Designed by Divesh Jaiswar</div>
+    </footer>
+  </div>
+
+  <!-- HIRE MODAL -->
+  <div class="modal" id="hireModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet" role="document">
+      <div style="font-weight:700">Contact PixVista</div>
+      <div class="small muted" style="margin-top:6px">Choose WhatsApp or Email</div>
+
+      <div class="row">
+        <button id="whatsappNow" style="background:#25D366;color:#023020;border-radius:8px">WhatsApp</button>
+        <button id="emailNow" style="background:linear-gradient(90deg,var(--accent),#2b9df4);color:#fff;border-radius:8px">Email</button>
+      </div>
+      <div style="margin-top:10px">
+        <button id="closeModal" class="ghost" style="width:100%">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // small helpers
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // modal open buttons
+    const hireBtn = document.getElementById('hireBtn');
+    const hireBtn2 = document.getElementById('hireBtn2');
+    const modal = document.getElementById('hireModal');
+    const closeModal = document.getElementById('closeModal');
+    hireBtn.addEventListener('click', ()=> openModal());
+    hireBtn2.addEventListener('click', ()=> openModal());
+    closeModal.addEventListener('click', ()=> closeModalFn());
+    function openModal(){ modal.style.display='flex'; modal.setAttribute('aria-hidden','false'); }
+    function closeModalFn(){ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); }
+
+    // whatsapp / email handlers
+    document.getElementById('whatsappNow').addEventListener('click', ()=>{
+      // open WhatsApp chat (personal number)
+      window.open('https://wa.me/918857902719', '_blank', 'noopener');
+    });
+    document.getElementById('emailNow').addEventListener('click', ()=>{
+      // open user's mail client to send an email
+      const subject = encodeURIComponent('PixVista Project Inquiry');
+      const body = encodeURIComponent('Hi Divesh,\n\nI would like to discuss a project. Please find details below:\n\n- Name:\n- Project details:\n- Budget (approx):\n- Timeline:\n\nThanks,\n');
+      window.location.href = `mailto:diveshjaiswar0@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    // contact form: mailto fallback (no backend)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){ alert('Please complete the form.'); return; }
+      const subject = encodeURIComponent('PixVista Project Inquiry from ' + name);
+      const body = encodeURIComponent(message + '\\n\\nContact: ' + name + ' | ' + email);
+      // open mail client
+      window.location.href = `mailto:diveshjaiswar0@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    // accessibility: close modal on ESC
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ closeModalFn(); }});
+  </script>
+
+  <!-- EmailJS integration (optional) -->
+  <!--
+    If you want the contact form to send directly (without opening user's mail app),
+    use EmailJS or a small backend. Example steps:
+
+    1) Sign up at https://www.emailjs.com/
+    2) Create an EmailJS service and email template.
+    3) Add their SDK:
+       <script src="https://cdn.emailjs.com/sdk/2.3.2/email.min.js"></script>
+       emailjs.init('YOUR_USER_ID');
+
+    4) Replace the contact form handler with:
+       emailjs.send('SERVICE_ID','TEMPLATE_ID',{
+         from_name: name,
+         from_email: email,
+         message: message
+       }).then(() => { alert('Sent'); }, (err) => { alert('Failed: ' + err.text); });
+
+    If you want, I can add EmailJS wiring to this page and show exactly what to paste into EmailJS (template fields).
+  -->
+
+</body>
+</html>
